@@ -43,7 +43,7 @@ async function displayArt(self) {
     displayed.getElementsByClassName("displayImg")[0].src=self.src; // popup to display gallery item in full resolution
     displayed.getElementsByClassName("displayTitleText")[0].textContent = title;
 
-    displayed.style.display="block";
+    displayed.style.display="flex";
 }
 
 function hideElement(self){
