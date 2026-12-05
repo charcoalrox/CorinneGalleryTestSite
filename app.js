@@ -7,7 +7,7 @@ function expandBurger(y) {
     var x = document.getElementById("burger-contents");
 
     if (getComputedStyle(x).display === "none") {
-        x.style.display="block";
+        x.style.display="flex";
     } else {
         x.style.display = "none";
     }
