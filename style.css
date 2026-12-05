@@ -1,6 +1,11 @@
+:root{
+    --unifWhite: #ffffff;
+    --unifBlack: #333333;
+}
+
 /*All pages*/
 body{
-    background-color: aliceblue;
+    background-color: var(--unifWhite);
 }
 
 .topContainer {
@@ -17,7 +22,7 @@ body{
     max-height: 50px;
 
     position: fixed;
-    background-color: whitesmoke;
+    background-color: var(--unifWhite);
     margin: 7px;
     width: 45px;
     border-radius: 5px;
@@ -30,7 +35,7 @@ body{
 .bar1, .bar2, .bar3 { /*individual bars for the burger icon to animate*/
     width: 35px;
     height: 5px;
-    background-color: #333;
+    background-color: var(--unifBlack);
     margin: 6px 5px;
     position: 5px;
 
@@ -49,13 +54,18 @@ body{
 
 .overlay{
     display: none;
-    background-color: aquamarine;
+    background-color: var(--unifWhite);
     z-index:1;
     position: fixed;
+    padding: 10px;
 
     left:59px; /*Leave exact room for the buttom*/
-    top:230px; /*Leave room for upper icon*/
+    top:234px; /*Leave room for upper icon*/
     bottom:0; /*Overlay goes all the way down*/
+
+    border-style: solid;
+    border-color: var(--unifBlack);
+    border-width: 1px;
 }
 
 .socialsicon{
@@ -100,16 +110,19 @@ body{
 .displayBackground{
     z-index: 2;
     position: fixed;
-    width: 100%;
-    height: 100%;
-    top: 0;
+    /* width: 100%;
+    height: 100%; */
+    inset: 0;
 
     background-color: rgb(0 0 0 / 50%); 
-    display: none;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
 }
 
 .displayExitButton{
-    background-color: white;
+    background-color: var(--unifWhite);
     cursor: pointer;
     filter: drop-shadow();
     z-index: 2;
@@ -126,7 +139,7 @@ body{
 .xBar1, .xBar2 {
     width: 35px;
     height: 5px;
-    background-color: #333;
+    background-color: var(--unifBlack);
 
 }
 
@@ -139,36 +152,19 @@ body{
     transform: translate(0, 14px) rotate(45deg);
     margin-left: 5px;
 }
-/* 
-.fullimgWrapper{
-    z-index: 3;
-    background-color: red;
-    width: 50%;
-    height: 50%;
-    position:fixed;
-    top: 25%;
-    left: 25%;
-    text-align:center;
-} */
 
 .displayImg {
     z-index: 3;
     opacity: 1;
 
-    display: block;
-    margin: auto;
-    width: 50%;
-    
-}
-
-.displayTitleDivLocation{
-    display: flex;
-    flex-direction: column;
+    max-height: 80vh;
+    max-width: 70vh;
+    object-fit: contain;
 }
 
 .displayTitle{
-    background-color: white;
-    width: 50%;
+    background-color: var(--unifWhite);
+    width: 100%;
     margin: 1px auto;
     text-align: center;
 }
@@ -176,22 +172,35 @@ body{
 .displayDescriptionDivLocation{
     display: flex;
     flex-direction: row;
-    margin-top: 20%;
+    align-items: stretch;
+    justify-content: center;
+    height: auto;
+}
+
+.displayTitleDivLocation{
+    display: flex;
+    flex-direction: column;
 }
 
 .displayDescription{
-    background-color: white;
-    width: 350px;
-    margin-left: -184px;
-    overflow: auto;
+    background-color: var(--unifWhite);
+    max-width: 350px;
+    align-self: stretch;
+    /* align-items: stretch; */
+    /* height: fit-content; */
+    /* height: 800px; */
     
+}
+
+.displayDescriptionText{
+    margin: 12px;
 }
 
 /*About me Page*/
 .horizontal-line {
   border: none;
   height: 2px;
-  background-color: #5c5c5ca4;
+  background-color: var(--unifBlack);
   width: 80%;
   margin: 20px auto; /* Centers the line */
 }
