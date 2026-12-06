@@ -8,14 +8,14 @@ body{
     background-color: var(--unifWhite);
 }
 
-.topContainer {
+.banner-container {
     display: flex;
     min-height:220px;
     justify-content: center; /*Center Vertically*/
     align-items: center; /*Center Horizontally*/
 }
 
-.burgerContainer {
+.burger-button {
     /* display: inline-block; */
     cursor: pointer;
     max-width: 50px;
@@ -25,11 +25,20 @@ body{
     background-color: var(--unifWhite);
     margin: 7px;
     width: 45px;
-    border-radius: 5px;
-    filter: drop-shadow();
 
     z-index: 1;
 
+}
+
+.burger-link {
+    cursor: pointer;
+
+    color: var(--unifBlack);
+    text-decoration: none;
+}
+
+.burger-link:hover {
+    text-decoration: underline;
 }
 
 .bar1, .bar2, .bar3 { /*individual bars for the burger icon to animate*/
@@ -52,7 +61,7 @@ body{
   transform: translate(0, -11px) rotate(45deg);
 }
 
-.overlay{
+.burger-overlay{
     display: none;
     background-color: var(--unifWhite);
     z-index:1;
@@ -81,7 +90,7 @@ body{
     width: 100%;
 }
 
-.container, .overlay {
+.container, .burger-overlay {
     grid-area: 1 / 1;
 }
 
@@ -200,11 +209,18 @@ body{
   border: none;
   height: 2px;
   background-color: var(--unifBlack);
-  width: 80%;
+  width: 90%;
   margin: 20px auto; /* Centers the line */
 }
 
-.aboutmeselfie {
+.about-Me-Container{
+    display: flex;
+    padding: 10px;
+    padding-left: 100px;
+    padding-right: 100px;
+}
+
+.about-me-selfie {
     max-width: 500px;
     max-height: 500px;
 

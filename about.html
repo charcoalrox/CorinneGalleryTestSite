@@ -9,34 +9,37 @@
     <script src="app.js"></script>
 </head>
 
-<body>
+<body onclick="closeBurger(event)">
     <!--Banner-->
-    <div class="topContainer">
+    <div class="banner-container">
         <h1>About Me</h1>
     </div>
 
-    <!--overlay div-->
+    <!--burger overlay div-->
     <div>
             <!--Button to summon hyperlink overlay-->
-        <div class="burgerContainer" onclick="expandBurger(this)">
+        <div class="burger-button" id="burger-family" onclick="openBurgerMenu(this)">
             <div class="bar1"></div>
             <div class="bar2"></div>
             <div class="bar3"></div>
         </div>
 
         <!--Links to other web pages-->
-        <div class="overlay" id="burger-contents">
-            <a href="index.html">gallery</a>
+        <div class="burger-overlay" id="burger-contents">
+            <a href="index.html" class="burger-link">gallery</a>
             <br>
-            <a href="about.html">about</a>
+            <a href="about.html" class="burger-link">about</a>
             <br>
             <br>
             <div>
                 <p><u>Like what you see? Contact me!</u></p>
-                <p>email@address.here</p>
+                <!-- <p>corinnekbarber@gmail.com</p> -->
                 <div class="container">
                     <a href="https://www.instagram.com/speckledglowworm/">
                         <img src="media/InstagramIcon.png" class="socialsicon">
+                    </a>
+                    <a href="mailto:corinnekbarber@gmail.com/">
+                        <img src="media/EmailIcon.png" class="socialsicon">
                     </a>
                 </div>
             </div>
@@ -46,10 +49,10 @@
     <hr class="horizontal-line">
 
     <!--Hold all page contents-->
-    <div class="container">
+    <div class="about-Me-Container">
         <!--Core page contents: Image of Corinne, description-->
-        <img src="media/CorinneWithDevil.jpg" alt="Corinne, a woman with purple hair, holding a paper mache devil mask and smiling" class="aboutmeselfie">
-        <p>
+        <img src="media/CorinneWithDevil.jpg" class="about-me-selfie" alt="Corinne, a woman with purple hair, holding a paper mache devil mask and smiling">
+        <p style="padding: 10px;">
             Hi! I'm Corinne. I've worked as a professional astronaut, tightrope walker, 
             secret agent, and much more. But now I want to show you something that's very
             important to me: My art! I first heard about art when I saw the word "fart"
@@ -60,7 +63,7 @@
         </p>
     </div>
 
-    <hr class="horizontal-line">
+    <hr class="horizontal-line" style="width: 70%;">
 
 
 </body>

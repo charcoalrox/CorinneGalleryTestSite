@@ -8,36 +8,39 @@
     <link rel="stylesheet" href="style.css">
     <script src="app.js"></script>
 </head>
-<body>
+<body onclick="closeBurger(event)">
 
     <!--Banner-->
-    <div class = "topContainer">
-        <img src = ./media/Coricon.png alt="Circular photo of a troll doll wearing an artists outfit and holding a paintbrush">
+    <div class = "banner-container">
+        <img src = ./media/Logo.png alt="Circular photo of a troll doll wearing an artists outfit and holding a paintbrush">
         <p>Corinne's awesome art portfolio page</p>
     </div>
 
-    <!--overlay div-->
+    <!--burger overlay div-->
     <div>
-        <!--Button to summon hyperlink overlay-->
-        <div class="burgerContainer" onclick="expandBurger(this)">
+            <!--Button to summon hyperlink overlay-->
+        <div class="burger-button" id="burger-family" onclick="openBurgerMenu(this)">
             <div class="bar1"></div>
             <div class="bar2"></div>
             <div class="bar3"></div>
         </div>
 
         <!--Links to other web pages-->
-        <div class="overlay" id="burger-contents">
-            <a href="index.html">gallery</a>
+        <div class="burger-overlay" id="burger-contents">
+            <a href="index.html" class="burger-link">gallery</a>
             <br>
-            <a href="about.html">about</a>
+            <a href="about.html" class="burger-link">about</a>
             <br>
             <br>
             <div>
                 <p><u>Like what you see? Contact me!</u></p>
-                <p>email@address.here</p>
+                <!-- <p>corinnekbarber@gmail.com</p> -->
                 <div class="container">
                     <a href="https://www.instagram.com/speckledglowworm/">
                         <img src="media/InstagramIcon.png" class="socialsicon">
+                    </a>
+                    <a href="mailto:corinnekbarber@gmail.com/">
+                        <img src="media/EmailIcon.png" class="socialsicon">
                     </a>
                 </div>
             </div>
@@ -45,8 +48,6 @@
     </div>
 
     <!--Gallery section-->
-    <!--Eventually I want each item to grow when you hover-->
-    <!--clicking should allow a larger view, looking at other images in same foler, reading description-->
     <div id="imagegrid" class="gridContainer" ></div>
 
     <!--TODO: Move this into app.js-->
@@ -63,7 +64,6 @@
             "Sunset Loom.png",
             "Teenage Reliquary.png"
         ];
-
 
         let container = document.querySelector('#imagegrid');
         for (var i = 0; i < imgArray.length; i++) {
@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="displayDescription"> <!--Image Description-->
-                <p><u>About Piece</u></p>
+                <p style="padding: 10px;"><u>About Piece</u></p>
                 <p class="displayDescriptionText">Image Description can be really long because I think auto-wrapping is a thing</p>
             </div>
         </div>

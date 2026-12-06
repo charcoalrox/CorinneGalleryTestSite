@@ -5,6 +5,8 @@ overall:
     ✅Burger starting in main div doesn't always work. It needs to exist in body with absolute coordinates
     ✅hovering over anything should offer feedback. Perhaps a box around the Burger
     I feel like the burger should persist across pages and close when you close it
+    if you click off of the burger, it should vanish
+
 
 Main:
     ✅ Dynamic gallery display
@@ -12,14 +14,14 @@ Main:
         ❌maybe they're all rounded at edges but hovering hardens?
     ✅clicking image shows full size over everything with title at bottom
     ✅There's a second div with a description to the right
-        Description needs to be exact size of the image and image title
+        ✅Description needs to be exact size of the image and image title
     Images can be in albums
+    images and descriptions load dynamically
 About:
     ✅Horizontal lines above and below the description stuff
     ✅ Soft borders around Corinne selfie (IE rounded edges)
     ❌center everything
-    buffer between text and image. Also a more consistent centering for them
-        I suspect this will be improved when I fix the burger icon as planned above
+    ✅buffer between text and image. Also a more consistent centering for them
 Contact:
     ❌ Not even started. Might night be necessary?
     ✅ Maybe we do icons and an email at the bottom of the hamburger?
