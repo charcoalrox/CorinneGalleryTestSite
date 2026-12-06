@@ -10,6 +10,32 @@
 </head>
 <body onclick="closeBurger(event)">
 
+    <?php
+        $dirpath=".\\art";
+        $filenames="";
+
+        $descriptionsPath = $dirpath . "\\descriptions.json";
+        $descriptions = json_decode(file_get_contents($dirpath."\\descriptions.json"), true);
+        $artworks = [];
+
+        if(is_dir($dirpath)){
+            $files=opendir($dirpath);
+            if($files){
+                while(($filename=readdir($files)) !== false){
+                    if($filename!="." && $filename!=".." && $filename != "descriptions.json"){
+                        $filenames.="$filename,";
+                        $artworks[] = [
+                            "filename" => $filename,
+                            "description" => $descriptions[$filename] ?? ""
+                        ];
+                    }
+                }
+
+                closedir($files);
+            }
+        }
+    ?>
+
     <!--Banner-->
     <div class = "banner-container">
         <img src = ./media/Logo.png alt="Circular photo of a troll doll wearing an artists outfit and holding a paintbrush">
@@ -27,7 +53,7 @@
 
         <!--Links to other web pages-->
         <div class="burger-overlay" id="burger-contents">
-            <a href="index.html" class="burger-link">gallery</a>
+            <a href="index.php" class="burger-link">gallery</a>
             <br>
             <a href="about.html" class="burger-link">about</a>
             <br>
@@ -47,40 +73,38 @@
         </div>
     </div>
 
+
+
     <!--Gallery section-->
-    <div id="imagegrid" class="gridContainer" ></div>
+    <div id="imagegrid" class="gridContainer" >
+
+        
+    </div>
 
     <!--TODO: Move this into app.js-->
     <script>
-        let imgArray = [
-            "Barbara Heart.png",
-            "Bear Friend.png",
-            "Butterfly Embroidery.png",
-            "Crying Moon.png",
-            "Fuck Your Juice Cleanse.png",
-            "House at Dawn Loom.png",
-            "Lock and Flowers.png",
-            "Strawberry Loom.png",
-            "Sunset Loom.png",
-            "Teenage Reliquary.png"
-        ];
+        var art_folder_cont = "<?php echo $filenames; ?>";
 
+        var art_folder_sep = art_folder_cont.split(",");
         let container = document.querySelector('#imagegrid');
-        for (var i = 0; i < imgArray.length; i++) {
 
-            let div = document.createElement('div');
-            let img = document.createElement('img');
+        for (var i = 0; i < art_folder_sep.length; i++){
+            if (!(art_folder_sep[i].endsWith(".json")) && art_folder_sep[i]){
+                let div = document.createElement('div');
+                let img = document.createElement('img');
 
-            // container.appendChild(div);
-            container.appendChild(ImageGridItem(img, i));
+                // container.appendChild(div);
+                container.appendChild(ImageGridItem(img, i));
+            }
         }
+
         
         function ImageGridItem(image, i) {
             const img = document.createElement('img');
 
             img.className = 'img';
-            img.src = "art/" + imgArray[i];
-            img.alt = imgArray[i];
+            img.src = "art/" + art_folder_sep[i];
+            img.alt = art_folder_sep[i];
             img.id="image-clicked"
             img.addEventListener("click", () => displayArt(img));
 
@@ -90,6 +114,7 @@
             return img;
         }
 
+
         function getSpanEstimate(size) {
             if (size > 250) {
                 return 2;
@@ -97,6 +122,39 @@
 
             return 1;
         }
+
+
+    // Open larger view of gallery art piece and all information on art clicked
+    async function displayArt(self) {
+
+        var displayed = document.getElementById("displayBlock");
+
+        title = self.src;
+        description = self.src
+
+        title = title.split("/").pop().split('?')[0]; // separate file path from source
+        filename = title.replaceAll("%20", " "); // turn spaces into proper white space
+        title = filename.split(".").slice(0, -1).join(); // Remove file extension from filepath
+
+        // Aquire description from labeled text file
+        fetch("art/descriptions.json")
+            .then(response => response.json())
+            .then(descriptions => {
+
+                if (descriptions[filename]){
+                    displayed.getElementsByClassName("displayDescription")[0].style.display = "block"
+                    displayed.getElementsByClassName("displayDescriptionText")[0].textContent = descriptions[filename];
+                }
+                else{
+                    displayed.getElementsByClassName("displayDescription")[0].style.display = "none";
+                }
+            });
+
+        displayed.getElementsByClassName("displayImg")[0].src=self.src; // popup to display gallery item in full resolution
+        displayed.getElementsByClassName("displayTitleText")[0].textContent = title;
+
+        displayed.style.display="flex";
+    }
 
     </script>
 

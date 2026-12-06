@@ -5,7 +5,7 @@ overall:
     ✅Burger starting in main div doesn't always work. It needs to exist in body with absolute coordinates
     ✅hovering over anything should offer feedback. Perhaps a box around the Burger
     I feel like the burger should persist across pages and close when you close it
-    if you click off of the burger, it should vanish
+    ✅if you click off of the burger, it should vanish
 
 
 Main:
